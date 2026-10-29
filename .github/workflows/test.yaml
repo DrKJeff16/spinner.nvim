@@ -17,25 +17,28 @@ jobs:
 
     strategy:
       matrix:
-        neovim_version: ["nightly", "stable", "v0.11.0"]
+        neovim_version:
+          - nightly
+          - stable
+          - v0.11.0
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7.0.1
 
-      - name: Setup neovim
-        uses: rhysd/action-setup-vim@v1
+      - name: Setup Neovim
+        uses: rhysd/action-setup-vim@v1.6.1
         with:
           neovim: true
           version: ${{ matrix.neovim_version }}
 
-      - name: Install Lua
-        uses: leafo/gh-actions-lua@v12
+      - name: Install Lua 5.1
+        uses: leafo/gh-actions-lua@v13.1.0
         with:
           luaVersion: "5.1"
 
       - name: Install Luarocks
-        uses: leafo/gh-actions-luarocks@v6
+        uses: leafo/gh-actions-luarocks@v6.1.1
         with:
           luarocksVersion: "3.13.0"
 
@@ -56,7 +59,7 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: matrix.neovim_version == 'stable'
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7.1.1
         with:
           files: luacov.report.out
           fail_ci_if_error: false
